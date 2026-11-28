@@ -79,7 +79,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: [quality, tests]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # Disabled: no deployment server or Postman workspace is connected right now.
+    if: false && github.ref == 'refs/heads/main' && github.event_name == 'push'
     steps:
       - name: Deploy to server over SSH
         uses: appleboy/ssh-action@v1.2.0
@@ -96,7 +97,8 @@ jobs:
   sync-postman:
     runs-on: ubuntu-latest
     needs: [quality, tests]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # Disabled: no deployment server or Postman workspace is connected right now.
+    if: false && github.ref == 'refs/heads/main' && github.event_name == 'push'
     steps:
       - uses: actions/checkout@v4
 
